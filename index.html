@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix Studio - ศูนย์ซ่อมคอมพิวเตอร์และมือถือครบวงจร</title>
+    
+    <link rel="icon" type="image/png" href="Logo.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+        }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8f9fa;
+            color: #212529;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1600541519468-4a18593b128c?q=80&w=1920') no-repeat center center/cover;
+            min-height: 85vh;
+        }
+        .navbar-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        /* เอฟเฟกต์เคลื่อนไหวเมื่อเอาเมาส์มาชี้การ์ด (Hover Effect) */
+        .transition-card {
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease, background-color var(--transition-speed);
+        }
+        .transition-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(13, 202, 240, 0.2) !important;
+            border-color: #0dcaf0 !important;
+        }
+        /* แถบแบรนด์วิ่งไร้ขีดจำกัด (Infinite Brand Marquee) */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #e9ecef;
+            padding: 18px 0;
+            transition: background-color var(--transition-speed);
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-item {
+            display: inline-block;
+            margin: 0 35px;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #495057;
+            transition: color var(--transition-speed);
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .floating-btn {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background-color: #198754 !important;
+        }
+
+        /* 🌙 CSS รองรับโหมดกลางคืน (Dark Mode Style) */
+        body.dark-mode {
+            background-color: #121212;
+            color: #f8f9fa;
+        }
+        body.dark-mode .bg-white {
+            background-color: #1e1e1e !important;
+            color: #f8f9fa !important;
+        }
+        body.dark-mode .bg-light {
+            background-color: #2b2b2b !important;
+            color: #f8f9fa !important;
+        }
+        body.dark-mode .text-dark {
+            color: #ffffff !important;
+        }
+        body.dark-mode .text-muted {
+            color: #adb5bd !important;
+        }
+        body.dark-mode .card {
+            background-color: #242424;
+            color: #f8f9fa;
+            border-color: #383838 !important;
+        }
+        body.dark-mode .marquee-container {
+            background: #1a1a1a;
+        }
+        body.dark-mode .marquee-item {
+            color: #ced4da;
+        }
+        body.dark-mode .accordion-item {
+            background-color: #242424;
+            color: #f8f9fa;
+            border-color: #383838;
+        }
+        body.dark-mode .accordion-button {
+            background-color: #2b2b2b;
+            color: #ffffff;
+        }
+        body.dark-mode .accordion-button:not(.collapsed) {
+            background-color: #1e1e1e;
+            color: #0dcaf0;
+        }
+        body.dark-mode .form-control, body.dark-mode .form-select {
+            background-color: #2b2b2b;
+            border-color: #383838;
+            color: #ffffff;
+        }
+        body.dark-mode .form-control::placeholder {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-info" href="#hero">
+                <img src="Logo.png" alt="TechFix Studio Logo" class="navbar-logo me-2">
+                <span>TechFix Studio</span>
+            </a>
+            
+            <div class="d-flex align-items-center order-lg-last ms-2">
+                <button id="darkModeToggle" class="btn btn-outline-info rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" title="เปลี่ยนโหมดสี">
+                    <i id="darkModeIcon" class="bi bi-moon-fill"></i>
+                </button>
+                <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">บริการของเรา</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">ผลงานซ่อม</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">รีวิวลูกค้า</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">คำถามพบบ่อย</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#payment">การชำระเงิน</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero-section d-flex align-items-center text-white text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">ซ่อมคอม-มือถือ สเปกแรง แซงทุกอาการ</h1>
+            <p class="lead mb-4 text-light max-width-md mx-auto" style="max-width: 800px;">บริการตรวจเช็คสภาพ ฟรี! โดยช่างผู้เชี่ยวชาญ ประสบการณ์มากกว่า 10 ปี อะไหล่แท้ รับประกันงานซ่อมสูงสุด 90 วัน</p>
+            <a href="#contact" class="btn btn-info btn-lg px-5 text-white fw-bold shadow-sm rounded-pill">
+                <i class="bi bi-calendar-check me-2"></i>จองคิวซ่อม / ประเมินราคาฟรี
+            </a>
+        </div>
+    </header>
+
+    <div class="marquee-container shadow-sm">
+        <div class="marquee-content">
+            <span class="marquee-item"><i class="bi bi-apple me-2 text-secondary"></i>Apple</span>
+            <span class="marquee-item"><i class="bi bi-windows me-2 text-primary"></i>Microsoft Windows</span>
+            <span class="marquee-item"><i class="bi bi-android2 me-2 text-success"></i>Android</span>
+            <span class="marquee-item"><i class="bi bi-cpu me-2 text-danger"></i>Intel Core</span>
+            <span class="marquee-item"><i class="bi bi-nvidia me-2 text-success"></i>NVIDIA GeForce</span>
+            <span class="marquee-item"><i class="bi bi-amd me-2 text-danger"></i>AMD Ryzen</span>
+            <span class="marquee-item"><i class="bi bi-apple me-2 text-secondary"></i>Apple</span>
+            <span class="marquee-item"><i class="bi bi-windows me-2 text-primary"></i>Microsoft Windows</span>
+            <span class="marquee-item"><i class="bi bi-android2 me-2 text-success"></i>Android</span>
+            <span class="marquee-item"><i class="bi bi-cpu me-2 text-danger"></i>Intel Core</span>
+            <span class="marquee-item"><i class="bi bi-nvidia me-2 text-success"></i>NVIDIA GeForce</span>
+            <span class="marquee-item"><i class="bi bi-amd me-2 text-danger"></i>AMD Ryzen</span>
+        </div>
+    </div>
+
+    <section id="services" class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark">บริการยอดนิยมของเรา</h2>
+                <div class="mx-auto bg-info mb-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
+                <p class="text-muted">เราพร้อมแก้ปัญหาไอทีทุกรูปแบบ ด้วยเครื่องมือและห้องปฏิบัติการที่ทันสมัย</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm transition-card">
+                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=600" class="card-img-top" alt="ซ่อมคอมพิวเตอร์">
+                        <div class="card-body text-center">
+                            <div class="text-info fs-1 mb-2"><i class="bi bi-laptop"></i></div>
+                            <h5 class="card-title fw-bold">ซ่อมคอมพิวเตอร์ & โน้ตบุ๊ก</h5>
+                            <p class="card-text text-muted small">เปิดไม่ติด จอดับ ล้างเครื่อง ลงโปรแกรมใหม่ เพิ่มความเร็วอัปเกรด SSD/RAM ทุกอาการ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm transition-card">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600" class="card-img-top" alt="ซ่อมสมาร์ทโฟน">
+                        <div class="card-body text-center">
+                            <div class="text-info fs-1 mb-2"><i class="bi bi-phone"></i></div>
+                            <h5 class="card-title fw-bold">ซ่อมสมาร์ทโฟน & แท็บเล็ต</h5>
+                            <p class="card-text text-muted small">เปลี่ยนจอแตก เปลี่ยนแบตเตอรี่เสื่อม ซ่อมบอร์ด ลืมรหัสผ่าน ไอโฟนและแอนดรอยด์ทุกรุ่น</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm transition-card">
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=600" class="card-img-top" alt="กู้ข้อมูล">
+                        <div class="card-body text-center">
+                            <div class="text-info fs-1 mb-2"><i class="bi bi-hdd-network"></i></div>
+                            <h5 class="card-title fw-bold">กู้ข้อมูล & วางระบบ IT</h5>
+                            <p class="card-text text-muted small">กู้ไฟล์สำคัญจาก Hard Drive / Flash Drive ที่เปิดไม่ได้ และบริการจัดสเปกคอมพิวเตอร์ตามงบ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-5 bg-light">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark">ผลงานการซ่อมล่าสุด</h2>
+                <div class="mx-auto bg-info mb-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
+                <p class="text-muted">เปรียบเทียบผลงานก่อนและหลังการซ่อมอย่างใส่ใจทุกขั้นตอนด้วยภาพผลงานจริงจากทางร้าน</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm transition-card overflow-hidden bg-white">
+                        <img src="13_PRO.png" class="card-img-top w-100 img-fluid" alt="ผลงานซ่อม iPhone 13 Pro Max">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold mb-1 text-dark">เปลี่ยนกระจกหน้าจอและแบตเตอรี่ iPhone 13 Pro Max</h5>
+                            <p class="text-muted small mb-0">แก้ปัญหากระจกแตก ทัชสกรีนไม่ตอบสนอง และแบตเตอรี่เสื่อมสภาพให้กลับมาสมบูรณ์ 100%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm transition-card overflow-hidden bg-white">
+                        <img src="Gaming.png" class="card-img-top w-100 img-fluid" alt="ผลงานจัดสายและคลีนคอมพิวเตอร์ Gaming">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold mb-1 text-dark">ทำความสะอาดและจัดสายบอร์ดคอมพิวเตอร์ Gaming</h5>
+                            <p class="text-muted small mb-0">ขจัดฝุ่นสะสมหนาแน่น จัดระเบียบสายไฟภายในเคสเพื่อเพิ่มประสิทธิภาพการระบายความร้อน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark">เสียงตอบรับจากลูกค้า</h2>
+                <div class="mx-auto bg-info mb-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
+                <p class="text-muted">ความพึงพอใจของลูกค้าคือสิ่งสำคัญที่สุดของเรา</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm p-3 transition-card">
+                        <div class="card-body">
+                            <div class="text-warning mb-2">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="card-text text-muted">"เอาโน้ตบุ๊กมาอัปเกรด SSD ช่างแนะนำดีมาก ทำงานเร็ว รอรับเครื่องกลับบ้านได้เลย เครื่องกลับมาเร็วเหมือนใหม่ประทับใจค่ะ"</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">K</div>
+                                <div class="ms-3">
+                                    <h6 class="mb-0 fw-bold">คุณกัญญารัตน์ พ.</h6>
+                                    <small class="text-secondary">ลูกค้าประจำ</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm p-3 transition-card">
+                        <div class="card-body">
+                            <div class="text-warning mb-2">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="card-text text-muted">"โทรศัพท์หน้าจอแตก เอามาเปลี่ยนที่นี่ ช่างใช้เวลาทำไม่นาน อะไหล่แท้ ทัชสกรีนลื่นเหมือนเดิม แถมติดฟิล์มกระจกให้ฟรีด้วยครับ"</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">S</div>
+                                <div class="ms-3">
+                                    <h6 class="mb-0 fw-bold">คุณสมชาย ด.</h6>
+                                    <small class="text-secondary">ลูกค้าย่านสุขุมวิท</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm p-3 transition-card">
+                        <div class="card-body">
+                            <div class="text-warning mb-2">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="card-text text-muted">"ข้อมูลในแฟลชไดร์ฟงานแต่งหายหมด นึกว่าจะกู้ไม่ได้แล้ว ได้ช่างที่นี่ช่วยกู้ข้อมูลกลับมาได้ครบถ้วนเลย ขอบคุณมากๆ เลยครับ"</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">T</div>
+                                <div class="ms-3">
+                                    <h6 class="mb-0 fw-bold">คุณธนภัทร ม.</h6>
+                                    <small class="text-secondary">เจ้าของธุรกิจ</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-5 bg-light">
+        <div class="container py-3" style="max-width: 800px;">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark">คำถามที่พบบ่อย (FAQ)</h2>
+                <div class="mx-auto bg-info mb-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
+                <p class="text-muted">ไขข้อข้องใจเกี่ยวกับบริการและระยะเวลาการดำเนินงานของเรา</p>
+            </div>
+
+            <div class="accordion shadow-sm" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                            <i class="bi bi-question-circle me-2 text-info"></i> ส่งซ่อมแล้วใช้เวลานานไหม?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            อาการทั่วไป เช่น เปลี่ยนหน้าจอ เปลี่ยนแบตเตอรี่ หรือล้างเครื่องลงโปรแกรมใหม่ สามารถรอรับเครื่องกลับได้เลยภายใน 1-2 ชั่วโมงครับ แต่หากเป็นอาการหนักที่เกี่ยวกับเมนบอร์ด จะใช้เวลาประมาณ 1-3 วันทำการครับ
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                            <i class="bi bi-question-circle me-2 text-info"></i> มีการรับประกันหลังการซ่อมหรือไม่?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            มีแน่นอนครับ งานซ่อมและอะไหล่ทุกชิ้นมีการรับประกันตั้งแต่ 30 ถึง 90 วัน (ขึ้นอยู่กับประเภทอะไหล่และอาการเสีย) หากพบปัญหาเดิมภายใต้เงื่อนไขการรับประกัน สามารถส่งเคลมซ่อมฟรีโดยไม่มีค่าใช้จ่ายเพิ่มครับ
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                            <i class="bi bi-question-circle me-2 text-info"></i> มีค่าบริการตรวจเช็คเครื่องไหม หากเช็คแล้วไม่ซ่อม?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            ที่ TechFix Studio เรามีนโยบาย **ตรวจเช็คสภาพเครื่องฟรี 100%** ไม่มีค่าเปิดเครื่องครับ หากช่างแจ้งอาการเสียและราคาแล้วลูกค้าไม่ประสงค์จะซ่อม สามารถรับเครื่องกลับได้ทันทีโดยไม่ต้องเสียค่าใช้จ่ายใด ๆ ครับ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment" class="py-5 bg-white">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark">ช่องทางการชำระเงิน</h2>
+                <div class="mx-auto bg-info mb-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
+                <p class="text-muted">อำนวยความสะดวกสบายให้กับลูกค้าด้วยทางเลือกการชำระเงินที่หลากหลายและปลอดภัย</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center" style="max-width: 900px; margin: 0 auto;">
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm p-4 text-center transition-card">
+                        <div class="card-body">
+                            <div class="text-primary fs-1 mb-3"><i class="bi bi-qr-code-scan"></i></div>
+                            <h4 class="fw-bold mb-2">สแกนจ่าย</h4>
+                            <p class="text-muted small mb-0">รองรับการสแกนจ่ายผ่านระบบพร้อมเพย์ (PromptPay) และ Mobile Banking ทุกธนาคาร สะดวก รวดเร็ว ไม่มีค่าธรรมเนียมเพิ่มเติม</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border border-light-subtle shadow-sm p-4 text-center transition-card">
+                        <div class="card-body">
+                            <div class="text-success fs-1 mb-3"><i class="bi bi-shield-check"></i></div>
+                            <h4 class="fw-bold text-success mb-2">ซื้อ-ขายปลอดภัย</h4>
+                            <p class="text-muted small mb-0">มั่นใจได้สูงสุดในทุกธุรกรรม มีการออกใบเสร็จรับเงิน รายละเอียดอะไหล่ และใบการันตีรับประกันงานซ่อมอย่างชัดเจน ตรวจสอบได้</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-light">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow p-4 p-md-5 bg-white">
+                        <h2 class="fw-bold text-center mb-4 text-dark"><i class="bi bi-envelope-paper me-2 text-info"></i>แจ้งซ่อม / สอบถามราคา</h2>
+                        
+                        <form class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label fw-bold">ชื่อ-นามสกุล <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="fullName" placeholder="นาย สมชาย ใจดี" required>
+                                <div class="invalid-feedback">โปรดกรอกชื่อ-นามสกุลของคุณ</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phoneNumber" class="form-label fw-bold">เบอร์โทรศัพท์ <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="phoneNumber" placeholder="08X-XXXXXXX" required>
+                                    <div class="invalid-feedback">โปรดกรอกเบอร์โทรศัพท์ที่ติดต่อได้</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="emailAddr" class="form-label fw-bold">อีเมล</label>
+                                    <input type="email" class="form-control" id="emailAddr" placeholder="wrakon1518@gmail.com">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="serviceSelect" class="form-label fw-bold">บริการที่สนใจ <span class="text-danger">*</span></label>
+                                <select class="form-select" id="serviceSelect" required>
+                                    <option value="" selected disabled>เลือกบริการที่คุณต้องการ...</option>
+                                    <option value="pc">ซ่อมคอมพิวเตอร์ & โน้ตบุ๊ก</option>
+                                    <option value="mobile">ซ่อมสมาร์ทโฟน & แท็บเล็ต</option>
+                                    <option value="data">กู้ข้อมูล & วางระบบ IT</option>
+                                    <option value="other">สอบถามข้อมูลอื่นๆ</option>
+                                </select>
+                                <div class="invalid-feedback">โปรดเลือกบริการที่สนใจ</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="additionalDetails" class="form-label fw-bold">รายละเอียดอาการเสีย หรือข้อความเพิ่มเติม</label>
+                                <textarea class="form-control" id="additionalDetails" rows="4" placeholder="เช่น คอมเปิดติดแต่หน้าจอไม่ขึ้นภาพ, โทรศัพท์ตกน้ำ..."></textarea>
+                            </div>
+
+                            <button class="btn btn-info btn-lg text-white w-100 fw-bold shadow-sm rounded-pill" type="submit">ส่งข้อมูลติดต่อ</button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5 class="fw-bold text-info">TechFix Studio</h5>
+                    <p class="small text-secondary mb-1">123 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110</p>
+                    <p class="small text-secondary mb-1">โทรศัพท์ / LINE: 099-465-3172</p>
+                    <p class="small text-secondary mb-0">อีเมล: wrakon1518@gmail.com</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 class="fw-bold mb-3">ติดตามเรา</h5>
+                    <a href="https://www.facebook.com/wrakon.monteantong?locale=th_TH" target="_blank" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="https://line.me/ti/p/~0994653172" target="_blank" class="text-white me-3 fs-4"><i class="bi bi-line"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="text-center text-secondary small">
+                &copy; 2026 TechFix Studio. All Rights Reserved. (Mini Project 1)
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://line.me/ti/p/~0994653172" target="_blank" class="btn btn-success rounded-circle position-fixed shadow-lg d-flex align-items-center justify-content-center floating-btn" 
+       style="bottom: 25px; right: 25px; width: 60px; height: 60px; z-index: 1050; font-size: 32px; background-color: #25d366; border: none;">
+        <i class="bi bi-line text-white"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 1. ระบบจัดการเปลี่ยนธีมหน้าเว็บ (Dark Mode Toggle)
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const toggleIcon = document.getElementById('darkModeIcon');
+        
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            // เปลี่ยนสัญลักษณ์ปุ่มสลับธีมไปมาระหว่าง ดวงอาทิตย์ และ ดวงจันทร์
+            if(document.body.classList.contains('dark-mode')) {
+                toggleIcon.classList.remove('bi-moon-fill');
+                toggleIcon.classList.add('bi-sun-fill');
+                toggleBtn.classList.remove('btn-outline-info');
+                toggleBtn.classList.add('btn-outline-warning');
+            } else {
+                toggleIcon.classList.remove('bi-sun-fill');
+                toggleIcon.classList.add('bi-moon-fill');
+                toggleBtn.classList.remove('btn-outline-warning');
+                toggleBtn.classList.add('btn-outline-info');
+            }
+        });
+
+        // 2. ระบบตรวจสอบความถูกต้องของฟอร์ม (HTML5 Form Validation)
+        (() => {
+          'use strict'
+          const forms = document.querySelectorAll('.needs-validation')
+          Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              }
+              form.classList.add('was-validated')
+            }, false)
+          })
+        })()
+    </script>
+</body>
+</html>
